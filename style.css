@@ -147,8 +147,9 @@ html[data-dir=b] .story-video video{border-color:var(--rule)}
   .scan i{width:56px;height:56px}
   .bar .mode{margin-left:auto}
   .bar nav{display:none}
-  .hero{align-items:flex-end;padding-bottom:90px}
-  .hero-copy{background:var(--panel);backdrop-filter:blur(6px);padding:16px 0 0}
+  .hero{align-items:flex-start;padding-top:calc(46vh + 12px);padding-bottom:60px}
+  @supports (height:1svh){.hero{padding-top:calc(46svh + 12px)}}
+  .hero-copy{background:none;backdrop-filter:none;padding:0}
   h1{font-size:clamp(32px,8.6vw,46px)}
   .lead{font-size:15px}
   .specs{margin:16px 0 18px}

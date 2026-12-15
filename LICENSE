@@ -1,0 +1,10 @@
+Copyright (c) 2026 OneBit. All rights reserved.
+
+This repository contains the OneBit product website. The OneBit name,
+logo, industrial design, 3D models, images, videos and game graphics
+are the property of the author. No part of this repository may be
+copied, modified, redistributed or used commercially without written
+permission. Viewing the site and the source on GitHub is permitted.
+
+Third-party code: the three.js files in vendor/ are distributed under
+their own MIT license (see vendor/LICENSE-three.txt).

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-dir="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneBit</title>
+<meta name="claude:search" content="Interactive product website for OneBit, a one-button pocket game console with a 1.3 inch OLED screen and an ESP32-S3. Scrolling turns a line-drawn 3D model: it explodes into its parts, reassembles step by step, shows over-the-air updates, the 3D LINK phone connection by QR code, and the three games on the OLED and on a phone. A switch changes between light and dark.">
+<meta name="description" content="OneBit — one button, limitless possibilities. A pocket game console designed, engineered, 3D printed and coded from a sketch.">
+<meta property="og:title" content="OneBit — one button, limitless possibilities">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drawdrawdraww.github.io/onebit/">
+<meta property="og:image" content="https://drawdrawdraww.github.io/onebit/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png">
+<meta property="og:description" content="One button. Limitless possibilities. Explore how OneBit is built, part by part.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Sora:wght@300;400;600;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="brand" href="#overview" aria-label="OneBit home"><img class="logo" src="assets/logo.png" alt="OneBit"></a>
+  <nav class="scroll">
+    <a href="#story">Story</a><a href="#parts">Parts</a><a href="#assembly">Assembly</a><a href="#features">Features</a><a href="#link">3D Link</a><a href="#games">Games</a><a href="#bom">BOM</a>
+  </nav>
+  <button class="mode" id="mode" aria-label="Switch light or dark style"><span class="sun"></span><span class="moon"></span></button>
+</header>
+
+<main>
+<section id="overview" class="hero" data-scene="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>One button.<br>Limitless possibilities.</h1>
+      <p class="lead">OneBit is a pocket game console and robot companion built around a single button and a 1.3″ OLED. It started as a sketch. Now it updates itself over Wi‑Fi and streams its games to your phone in 3D.</p>
+      <ul class="specs">
+        <li><b>1</b><span>button</span></li>
+        <li><b>1.3″</b><span>OLED, 128×64</span></li>
+        <li><b>S3</b><span>ESP32‑S3 Zero</span></li>
+        <li><b>OTA</b><span>updates from GitHub</span></li>
+      </ul>
+      <a class="cue" href="#story">Scroll to take it apart</a>
+    </div>
+  </div>
+</section>
+
+<section id="story" class="pin" data-scene="story" style="--h:300vh">
+  <div class="stick">
+    <div class="wrap story-in">
+      <div class="story-copy">
+        <h2>It started on paper.</h2>
+        <div class="swap">
+          <p data-at="0">A tiny screen and a single button. The constraint came first, then dozens of proportions, faces and silhouettes.</p>
+          <p data-at=".38">Every version was drawn by hand before a single millimetre was modelled.</p>
+          <p data-at=".72">The final shape kept the friendly face, the red button and a body that hides the electronics.</p>
+        </div>
+      </div>
+      <figure class="story-video"><video id="sketch" src="assets/sketch.mp4" muted playsinline preload="auto"></video><figcaption>Procreate time-lapse of the design exploration</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="parts" class="pin" data-scene="parts" style="--h:440vh">
+  <div class="stick">
+    <div class="wrap side">
+      <h2>Eighteen parts.<br>One compact body.</h2>
+      <p class="muted">Scroll to explode the model. Each part lights up in turn.</p>
+      <ol class="partlist" id="partlist"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="assembly" class="pin" data-scene="assembly" style="--h:640vh">
+  <div class="stick">
+    <div class="wrap side">
+      <p class="kicker">Assembly</p>
+      <div class="steps" id="steps"></div>
+      <div class="progress"><i id="stepbar"></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="pin" data-scene="features" style="--h:420vh">
+  <div class="stick">
+    <div class="wrap side">
+      <p class="kicker">Designed to evolve</p>
+      <div class="feats" id="feats"></div>
+      <div class="dots" id="featdots"></div>
+    </div>
+  </div>
+</section>
+
+<section id="link" class="pin" data-scene="link" style="--h:620vh">
+  <div class="stick">
+    <div class="wrap side">
+      <p class="kicker">3D Link</p>
+      <div class="feats" id="links"></div>
+      <div class="dots" id="linkdots"></div>
+    </div>
+    <div class="phone" id="phone" aria-hidden="true">
+      <div class="ph-screen">
+        <div class="ph-view" data-v="off"></div>
+        <div class="ph-view scan" data-v="scan"><i></i><span>Camera</span><b>Join “OneBit‑7A3C”?</b></div>
+        <img class="ph-view" data-v="start" src="assets/phone/start.jpg" alt="">
+        <img class="ph-view land" data-v="menu" src="assets/phone/menu.jpg" alt="">
+        <video class="ph-view land" data-v="game" src="assets/phone/de.mp4" poster="assets/phone/de.jpg" muted loop playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="games" class="plain" data-scene="flat">
+  <div class="wrap">
+    <h2>Same game. Two screens.</h2>
+    <p class="muted intro">Every game runs on OneBit. Play it on the 128×64 OLED, or open 3D LINK and the phone draws the very same game in full 3D. These are real recordings of both.</p>
+    <div class="gamelist" id="gamelist"></div>
+  </div>
+</section>
+
+<section id="bom" class="plain" data-scene="flat">
+  <div class="wrap">
+    <h2>Bill of materials and wiring</h2>
+    <p class="muted">Printed parts, off-the-shelf electronics and eight short wires.</p>
+    <div class="bomgrid">
+      <figure class="bomphoto"><img src="assets/bom.jpg" alt="All OneBit parts laid out and labelled: screws, washers, OLED, housing, button, cover, screen cover, ESP32-S3 Zero, wires and buzzer" loading="lazy"></figure>
+      <div>
+        <h3>Parts</h3>
+        <table class="t"><thead><tr><th>#</th><th>Part</th><th>Qty</th></tr></thead><tbody id="bomrows"></tbody></table>
+        <h3>Wiring <span class="flag">to be confirmed</span></h3>
+        <table class="t"><thead><tr><th>#</th><th>Wire</th><th>Connects</th><th>Length</th></tr></thead><tbody id="wirerows"></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img class="logo big" src="assets/logo.png" alt="OneBit">
+    <p>From concept to prototype. And still evolving.</p>
+    <p class="links"><a href="https://www.linkedin.com/in/sellami-hamouda-56834a115/">LinkedIn</a><a href="https://github.com/Drawdrawdraww/onebit">GitHub</a><span>Coming to Cults3D</span></p>
+    <p class="fine">© 2026 OneBit. All rights reserved.</p>
+  </div>
+</footer>
+</main>
+
+<div class="loader" id="loader"><span id="loadtxt">Loading 3D model…</span></div>
+
+
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

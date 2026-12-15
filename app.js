@@ -73,7 +73,7 @@ const BOM = [[1, 'Screw 3×8', 1], [2, 'Printed washers', 2], [3, 'OLED 1.3″ (
 const WIRING = [
   [10, 'Buzzer GND', 'Buzzer → GND', 61, '#e0c021'], [11, 'OLED GND', 'OLED → GND', 31, '#d8342a'],
   [12, 'Buzzer signal', 'Buzzer → pin 05', 53, '#e0c021'], [13, 'Button signal', 'Button → pin 04', 43, '#e67a1e'],
-  [14, 'SCL', 'OLED SCL → pin 02', 20, '#d8342a'], [15, 'SDA', 'OLED SDA → pin 02', 20, '#1e8c6c'],
+  [14, 'SCL', 'OLED SCL → pin 02', 20, '#d8342a'], [15, 'SDA', 'OLED SDA → pin 01', 20, '#1e8c6c'],
   [16, 'VCC', 'OLED VCC → 3V3', 26, '#1e8c6c'], [17, 'Button GND', 'Button → GND', 34, '#e0c021'],
 ];
 
